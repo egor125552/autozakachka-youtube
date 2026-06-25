@@ -2573,12 +2573,12 @@ pub async fn resume_pending_downloads(
             Ok(p) => p,
             Err(e) => {
                 let conn = task_db.conn();
-                let _ = Download::set_status(&conn, download_id, "failed");
-                let _ = Download::set_result(&conn, download_id, None, None, Some(&e));
+                let _ = Download::set_status(&conn, dl_id, "failed");
+                let _ = Download::set_result(&conn, dl_id, None, None, Some(&e));
                 let _ = app_clone.emit(
                     "download-error",
                     DownloadError {
-                        download_id,
+                        download_id: dl_id,
                         error: e,
                     },
                 );
