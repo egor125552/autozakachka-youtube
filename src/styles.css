@@ -1,0 +1,206 @@
+/* ============================================
+   AutoZakachka YouTube — Global Styles
+   Liquid Glass Design System
+   ============================================ */
+
+@import './styles/globals.css';
+@import './styles/liquid-glass.css';
+
+/* ============================================
+   Body & Root Reset
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--lg-font-family);
+  color: var(--lg-text-primary);
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0d1117 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================
+   Focus Ring Global Reset
+   ============================================ */
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lg-focus-ring);
+  outline-offset: var(--lg-focus-ring-offset);
+}
+
+/* ============================================
+   View Transitions
+   ============================================ */
+
+.lg-view-enter {
+  animation: lg-view-fade-in 0.25s ease-out;
+}
+
+@keyframes lg-view-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Custom Progress Bar (uses lg tokens)
+   ============================================ */
+
+.lg-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--lg-radius-full);
+  overflow: hidden;
+}
+
+.lg-progress-fill {
+  height: 100%;
+  background: var(--lg-accent);
+  border-radius: var(--lg-radius-full);
+  transition: width 0.3s ease;
+}
+
+/* ============================================
+   Badge (uses lg tokens)
+   ============================================ */
+
+.lg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lg-space-1);
+  padding: var(--lg-space-1) var(--lg-space-2);
+  font-size: var(--lg-text-xs);
+  font-weight: var(--lg-font-medium);
+  line-height: 1;
+  border-radius: var(--lg-radius-full);
+  white-space: nowrap;
+}
+
+.lg-badge--success {
+  background: rgba(34, 197, 94, 0.20);
+  color: rgba(34, 197, 94, 0.90);
+  border: 1px solid rgba(34, 197, 94, 0.30);
+}
+
+.lg-badge--warning {
+  background: rgba(234, 179, 8, 0.20);
+  color: rgba(234, 179, 8, 0.90);
+  border: 1px solid rgba(234, 179, 8, 0.30);
+}
+
+.lg-badge--error {
+  background: rgba(239, 68, 68, 0.20);
+  color: rgba(239, 68, 68, 0.90);
+  border: 1px solid rgba(239, 68, 68, 0.30);
+}
+
+.lg-badge--info {
+  background: rgba(100, 180, 255, 0.15);
+  color: rgba(100, 180, 255, 0.90);
+  border: 1px solid rgba(100, 180, 255, 0.25);
+}
+
+.lg-badge--neutral {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--lg-text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================
+   Select Element Styling (extends lg-input)
+   ============================================ */
+
+.lg-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.6)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--lg-space-3) center;
+  padding-right: var(--lg-space-8);
+  cursor: pointer;
+}
+
+/* ============================================
+   Toggle Switch (uses lg tokens)
+   ============================================ */
+
+.lg-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--lg-radius-full);
+  cursor: pointer;
+  transition: background var(--lg-transition-base), border-color var(--lg-transition-base);
+  flex-shrink: 0;
+}
+
+.lg-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.70);
+  border-radius: 50%;
+  transition: transform var(--lg-transition-base), background var(--lg-transition-base);
+}
+
+.lg-toggle--active {
+  background: var(--lg-accent);
+  border-color: rgba(100, 180, 255, 0.50);
+}
+
+.lg-toggle--active::after {
+  transform: translateX(20px);
+  background: white;
+}

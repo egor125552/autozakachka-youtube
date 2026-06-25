@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicholasgasior/tauri-v2-schema/refs/heads/main/json-schema/tauri-v2.conf.schema.json",
+  "productName": "AutoZakachka YouTube",
+  "version": "0.1.0",
+  "identifier": "com.autozakachka.youtube",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "title": "AutoZakachka YouTube",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "appimage"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png"
+    ],
+    "externalBin": ["bin/yt-dlp"]
+  }
+}

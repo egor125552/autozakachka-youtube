@@ -1,0 +1,106 @@
+<!-- ==========================================================================
+   Liquid Glass SVG Filter Definitions
+   
+   Include this SVG in your HTML <body> (or <head>):
+   
+   <svg class="lg-filter-svg" aria-hidden="true" 
+        style="position:absolute;width:0;height:0;overflow:hidden">
+     <!-- Paste contents of this file inside the <defs> tag below -->
+   </svg>
+   
+   Filter pipeline:
+   1. feGaussianBlur — blur the backdrop
+   2. feColorMatrix (saturate) — boost color saturation
+   3. feColorMatrix (matrix) — brightness lift
+   4. feComponentTransfer — contrast adjustment
+   5. feComposite — merge with source for edge sharpness
+   
+   Browser support:
+   - Chromium 76+: Full (SVG filter in backdrop-filter)
+   - Safari 15+: Graceful fallback (blur-only from CSS before url())
+   - Firefox 103+: Graceful fallback (blur-only from CSS before url())
+   ========================================================================== -->
+
+<!-- Filter 1: Standard glass (default for lg-card, lg-btn) -->
+<filter id="lg-glass-filter" color-interpolation-filters="sRGB"
+        x="-10%" y="-10%" width="120%" height="120%">
+  
+  <!-- Step 1: Blur backdrop -->
+  <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blurred"/>
+  
+  <!-- Step 2: Boost saturation (simulate chromatic richness of real glass) -->
+  <feColorMatrix in="blurred" type="saturate" values="1.8" result="saturated"/>
+  
+  <!-- Step 3: Brightness lift (glass transmits more light) -->
+  <feColorMatrix in="saturated" type="matrix"
+    values="1.06 0    0    0 0
+            0    1.06 0    0 0
+            0    0    1.06 0 0
+            0    0    0    1 0" result="brightened"/>
+  
+  <!-- Step 4: Contrast adjustment (preserve detail through blur) -->
+  <feComponentTransfer in="brightened" result="contrasted">
+    <feFuncR type="linear" slope="1.04" intercept="-0.02"/>
+    <feFuncG type="linear" slope="1.04" intercept="-0.02"/>
+    <feFuncB type="linear" slope="1.04" intercept="-0.02"/>
+    <feFuncA type="linear" slope="1" intercept="0"/>
+  </feComponentTransfer>
+  
+  <!-- Step 5: Composite — overlay processed backdrop onto source for crisp edges -->
+  <feComposite in="contrasted" in2="SourceGraphic" operator="over"/>
+</filter>
+
+
+<!-- Filter 2: Heavy glass (for modals, hero sections) -->
+<filter id="lg-glass-filter-heavy" color-interpolation-filters="sRGB"
+        x="-10%" y="-10%" width="120%" height="120%">
+  
+  <feGaussianBlur in="SourceGraphic" stdDeviation="32" result="blurred"/>
+  
+  <feColorMatrix in="blurred" type="saturate" values="2.0" result="saturated"/>
+  
+  <feColorMatrix in="saturated" type="matrix"
+    values="1.08 0    0    0 0
+            0    1.08 0    0 0
+            0    0    1.08 0 0
+            0    0    0    1 0" result="brightened"/>
+  
+  <feComponentTransfer in="brightened" result="contrasted">
+    <feFuncR type="linear" slope="1.05" intercept="-0.025"/>
+    <feFuncG type="linear" slope="1.05" intercept="-0.025"/>
+    <feFuncB type="linear" slope="1.05" intercept="-0.025"/>
+    <feFuncA type="linear" slope="1" intercept="0"/>
+  </feComponentTransfer>
+  
+  <feComposite in="contrasted" in2="SourceGraphic" operator="over"/>
+</filter>
+
+
+<!-- Filter 3: Light glass (for inline elements, subtle backgrounds) -->
+<filter id="lg-glass-filter-light" color-interpolation-filters="sRGB"
+        x="-10%" y="-10%" width="120%" height="120%">
+  
+  <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blurred"/>
+  
+  <feColorMatrix in="blurred" type="saturate" values="1.5" result="saturated"/>
+  
+  <feComposite in="saturated" in2="SourceGraphic" operator="over"/>
+</filter>
+
+
+<!-- 
+  HOW TO USE IN CSS:
+  
+  For standard glass:
+    backdrop-filter: url(#lg-glass-filter) blur(16px) saturate(180%);
+  
+  For heavy glass:
+    backdrop-filter: url(#lg-glass-filter-heavy) blur(32px) saturate(200%);
+  
+  For light glass:
+    backdrop-filter: url(#lg-glass-filter-light) blur(8px) saturate(150%);
+  
+  The url() is ONLY processed by Chromium. Safari and Firefox will 
+  silently ignore it and use only the blur() + saturate() functions,
+  which is our graceful degradation path.
+-->
