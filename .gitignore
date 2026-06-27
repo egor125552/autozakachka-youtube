@@ -29,3 +29,4 @@ cookies.txt
 .venv/
 omo/
 .omo/
+src-tauri/bin/

@@ -257,13 +257,9 @@ fn active_downloads() -> &'static Arc<Mutex<HashMap<i64, tokio::process::Child>>
     INSTANCE.get_or_init(|| Arc::new(Mutex::new(HashMap::new())))
 }
 
-/// Get the bundled yt-dlp binary path from the resource directory.
+/// Get the bundled yt-dlp binary path.
+/// Checks resource_dir first (production), then src-tauri/bin/ (dev mode).
 fn yt_dlp_binary_path(app: &AppHandle) -> Result<PathBuf, String> {
-    let resource_dir = app
-        .path()
-        .resource_dir()
-        .map_err(|e| format!("Не удалось найти папку ресурсов: {e}"))?;
-
     #[cfg(target_os = "macos")]
     let bin_name = "yt-dlp-aarch64-apple-darwin";
     #[cfg(target_os = "windows")]
@@ -271,12 +267,38 @@ fn yt_dlp_binary_path(app: &AppHandle) -> Result<PathBuf, String> {
     #[cfg(target_os = "linux")]
     let bin_name = "yt-dlp-x86_64-unknown-linux-gnu";
 
-    let path = resource_dir.join("bin").join(bin_name);
-    if path.exists() {
-        Ok(path)
-    } else {
-        Err(format!("Бинарник yt-dlp не найден: {}", path.display()))
+    // 1. Try resource_dir (production / tauri build)
+    if let Ok(resource_dir) = app.path().resource_dir() {
+        let path = resource_dir.join("bin").join(bin_name);
+        if path.exists() {
+            return Ok(path);
+        }
     }
+
+    // 2. Fallback: look next to src-tauri/ (dev mode with `cargo run`)
+    if let Ok(resource_dir) = app.path().resource_dir() {
+        // resource_dir is .../target/{debug,release}/ — go up to project root
+        if let Some(project_root) = resource_dir.parent().and_then(|p| p.parent()) {
+            let path = project_root.join("src-tauri").join("bin").join(bin_name);
+            if path.exists() {
+                return Ok(path);
+            }
+        }
+    }
+
+    // 3. Fallback: look relative to the executable (works in most dev layouts)
+    if let Some(exe_dir) = std::env::current_exe().ok().and_then(|p| p.parent().map(|p| p.to_path_buf())) {
+        // Try sibling bin/
+        let path = exe_dir.join("bin").join(bin_name);
+        if path.exists() {
+            return Ok(path);
+        }
+    }
+
+    Err(format!(
+        "Бинарник yt-dlp не найден. Положи его в src-tauri/bin/{}",
+        bin_name
+    ))
 }
 
 /// Create a tokio::process::Command pre-configured to run the bundled yt-dlp.
